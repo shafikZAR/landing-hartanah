@@ -39,11 +39,11 @@
         <label for="hutang">Hutang bulanan sedia ada <output id="oh" for="hutang">RM500</output></label>
         <input id="hutang" type="range" min="0" max="4000" step="50" value="500">
         <div class="ans" aria-live="polite">Anggaran harga rumah maksimum
-          <b id="harga">RM326,000</b>
-          <p id="nota">Ansuran sekitar RM1,300 sebulan. Kalau mahu lebih lega pada DSR 40%, cari rumah sekitar RM175,000.</p><a class="go" id="go" href="https://propertykuantan.com/#pilih-b3">Lihat rumah Kuantan dalam bajet ini</a>
+          <b id="harga">RM339,000</b>
+          <p id="nota">Ansuran sekitar RM1,300 sebulan. Kalau mahu lebih lega pada DSR 40%, cari rumah sekitar RM183,000.</p><a class="go" id="go" href="https://propertykuantan.com/#pilih-b3">Lihat rumah Kuantan dalam bajet ini</a>
         </div>
       </div>
-      <p class="small">Andaian: DSR 60%, kadar 4% setahun, 35 tahun dan pinjaman 90%. Ini anggaran, bukan kelulusan bank.</p>
+      <p class="small">Andaian: DSR 60%, kadar 3.7% setahun, 35 tahun dan pinjaman 90%. Ini anggaran, bukan kelulusan bank.</p>
       <p>Sebelum memohon, cuba simpan jumlah ansuran itu setiap bulan selama tiga bulan. Kalau hidup terasa sempit, cari rumah yang lebih murah.</p>
     </section>
 
@@ -147,7 +147,7 @@
 </div></section>
 <section class="wrap faq"><h2>Soalan lazim</h2><div>
 
-    <details open><summary>Berapa gaji untuk beli rumah RM300,000?</summary><p>Ansuran sekitar RM1,195 sebulan. Pada pendapatan bersih RM3,500 tanpa hutang lain, itu kira-kira 34%. Pada RM2,000, ia sudah mencecah 60% dan terlalu ketat bagi kebanyakan keluarga.</p></details>
+    <details open><summary>Berapa gaji untuk beli rumah RM300,000?</summary><p>Ansuran sekitar RM1,147 sebulan. Pada pendapatan bersih RM3,500 tanpa hutang lain, itu kira-kira 33%. Pada RM2,000, ia sudah 57% dan terlalu ketat bagi kebanyakan keluarga.</p></details>
     <details><summary>Boleh beli rumah tanpa deposit?</summary><p>Ada pembiayaan yang melebihi 90%, contohnya skim SJKP untuk pembeli yang layak. Ansurannya lebih tinggi, dan anda tetap perlukan simpanan untuk kos lain.</p></details>
     <details><summary>Rumah baharu atau subsale?</summary><p>Rumah baharu ada tempoh liabiliti kecacatan. Rumah subsale boleh dilihat terus dan diduduki lebih cepat, tetapi yuran guaman lebih tinggi dan kos baik pulih ditanggung sendiri.</p></details>
 
@@ -169,7 +169,7 @@
   var d=document;
   function T(i,t){var e=d.getElementById(i);if(e)e.textContent=t}
   function rm(v){return 'RM'+Math.round(v).toLocaleString('en-MY')}
-var g=d.getElementById('gaji'),h=d.getElementById('hutang'),i=.04/12,f=i/(1-Math.pow(1+i,-420));
+var g=d.getElementById('gaji'),h=d.getElementById('hutang'),i=.037/12,f=i/(1-Math.pow(1+i,-420));
   
   function price(p){return Math.max(0,Math.floor(p/f/.9/1000)*1000)}
   function calc(){

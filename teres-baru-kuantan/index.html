@@ -80,6 +80,8 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem}
 .card .in .ex{display:none}
 .card .in .btn{margin-top:auto}
 .card .in .pg{margin-bottom:.75rem}
+/* kad selari: harga, spec & butang sebaris walaupun nama projek 2 baris */
+@supports(grid-template-rows:subgrid){.card{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 7;grid-template-rows:subgrid;row-gap:0}.card>img{width:calc(100% - 1rem)}.card .in{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start}.card .in>*{align-self:start}.card .in>.btn{align-self:end}}
 </style>
 </head>
 <body>

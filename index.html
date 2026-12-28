@@ -131,6 +131,8 @@ body:has(#pilih-b1:target) .bud[data-k=b1]{box-shadow:0 0 0 0.1875rem #f6d98a99}
 .card .btn{margin-top:auto;min-height:2.75rem;font-size:calc(0.9375rem / var(--tz,1));border-radius:0.625rem}
 .card .body .btn{margin-top:auto}
 .card .spec{margin-bottom:0.75rem}
+/* kad selari: harga, spec & butang sebaris walaupun nama projek 2 baris */
+@supports(grid-template-rows:subgrid){.card{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 7;grid-template-rows:subgrid;row-gap:0}.card .body{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start}.card .body>*{align-self:start}.card .body>.btn{align-self:end}}
 
 /* steps */
 .steps{display:grid;grid-template-columns:minmax(13.75rem,22%) minmax(0,1fr);background:linear-gradient(90deg,#f4eee2,#faf7f0);color:var(--dark)}

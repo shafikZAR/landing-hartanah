@@ -689,7 +689,7 @@ function calc() {
   const ans = Math.max(0, g * d - k);
   const loan = r > 0 ? ans * (1 - (1 + r) ** -n) / r : ans * n;
   const price = loan / 0.9;
-  $("r-ans").textContent = rm(ans) + "/bln";
+  $("r-ans").textContent = rm(ans) + "\u002Fbln";
   $("r-loan").textContent = rm(loan);
   $("r-harga").textContent = ans > 0 ? rm(price) : "Belum layak";
   const used = g > 0 ? Math.min(100, (k + ans) / g * 100) : 0;

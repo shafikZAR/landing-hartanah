@@ -1,5 +1,5 @@
 """Kira semula bilangan projek daripada kad projek dalam setiap page, betulkan angka yang salah."""
-import glob, re
+import glob, os, re, subprocess
 
 CARD = re.compile(r'<article class="card[^"$]*"[^>]*>.*?</article>', re.S)
 
@@ -45,3 +45,25 @@ for path in glob.glob('**/*.html', recursive=True):
     if baru != lama:
         open(path, 'w', encoding='utf-8', newline='').write(baru)
         print('Dibetulkan:', path)
+
+
+def tarikh(fail):
+    env = dict(os.environ, TZ='Asia/Kuala_Lumpur')
+    kotor = subprocess.run(['git', 'status', '--porcelain', '--', fail], capture_output=True, text=True).stdout.strip()
+    arahan = ['date', '+%F'] if kotor else ['git', 'log', '-1', '--date=format-local:%Y-%m-%d', '--format=%cd', '--', fail]
+    return subprocess.run(arahan, capture_output=True, text=True, env=env).stdout.strip()
+
+# Kemas kini <lastmod> dalam sitemap supaya Google tahu page mana yang berubah
+def lastmod(m):
+    path = m[1]
+    fail = path + 'index.html' if path == '' or path.endswith('/') else path
+    d = tarikh(fail) if os.path.exists(fail) else ''
+    if not d:
+        return m[0]
+    return f'<loc>https://propertykuantan.com/{path}</loc><lastmod>{d}</lastmod>'
+
+lama = open('sitemap.xml', encoding='utf-8', newline='').read()
+baru = re.sub(r'<loc>https://propertykuantan\.com/([^<]*)</loc>(?:<lastmod>[^<]*</lastmod>)?', lastmod, lama)
+if baru != lama:
+    open('sitemap.xml', 'w', encoding='utf-8', newline='').write(baru)
+    print('Dibetulkan: sitemap.xml')
